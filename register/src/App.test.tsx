@@ -56,7 +56,8 @@ describe("App", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /could not load/i,
     );
-    expect(onLoad).toHaveBeenCalledWith("failed");
+    // The host is told from an effect, which can run after the DOM has changed.
+    await waitFor(() => expect(onLoad).toHaveBeenCalledWith("failed"));
   });
 
   it("tells the host when the register is ready", async () => {
@@ -64,7 +65,7 @@ describe("App", () => {
     const onLoad = vi.fn();
     render(<App source="/tools/register.json" onLoad={onLoad} />);
     await screen.findByRole("link", { name: "PHPStan" });
-    expect(onLoad).toHaveBeenCalledWith("ready");
+    await waitFor(() => expect(onLoad).toHaveBeenCalledWith("ready"));
   });
 
   it("leaves a hash that is not a filter alone", async () => {
