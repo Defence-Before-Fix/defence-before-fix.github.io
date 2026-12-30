@@ -46,7 +46,7 @@ export function App({ source, onLoad }: AppProps) {
 
   useEffect(() => {
     if (loaded.state !== "loading") {
-      setTimeout(() => onLoad?.(loaded.state), 20);
+      onLoad?.(loaded.state);
     }
   }, [loaded, onLoad]);
 
