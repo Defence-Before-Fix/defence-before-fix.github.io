@@ -66,6 +66,16 @@ was audited against every clause through its own commands before the claim was m
 also the subjects of the execution tests that hardened the method specification before it was
 published: real defects, found in the tools themselves, taken through all six clauses.
 
+## Use it with Claude Code
+
+The [Claude Code plugin](https://github.com/Defence-Before-Fix/claude-plugin) runs the method in
+whatever project you are working in, with `/dbf`:
+
+```
+/plugin marketplace add Defence-Before-Fix/claude-plugin
+/plugin install defence-before-fix@defence-before-fix
+```
+
 ## The article
 
 The term was first published on 22 February 2026 in
