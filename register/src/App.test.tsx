@@ -35,7 +35,7 @@ describe("App", () => {
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent("1 of 4 tools"),
     );
-    expect(window.location.hash).toBe("#q=ruff");
+    await waitFor(() => expect(window.location.hash).toBe("#q=ruff"));
     expect(screen.queryByRole("link", { name: "PHPStan" })).toBeNull();
   });
 
